@@ -1,0 +1,18 @@
+#!/bin/sh
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -n "$JAVA_HOME" ]; then
+  JAVA_EXE="$JAVA_HOME/bin/java"
+else
+  JAVA_EXE="java"
+fi
+if ! command -v "$JAVA_EXE" >/dev/null 2>&1; then
+  echo "ERROR: Java was not found." >&2
+  exit 1
+fi
+CLASSPATH="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+if [ ! -f "$CLASSPATH" ]; then
+  echo "Gradle Wrapper JAR is not bundled in this lightweight project package." >&2
+  echo "Use a build service or the GitHub Actions workflow included in .github/workflows." >&2
+  exit 2
+fi
+exec "$JAVA_EXE" -Xmx64m -Xms64m -Dorg.gradle.appname=gradlew -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"

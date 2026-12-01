@@ -1,0 +1,16 @@
+{
+  "display": {
+    "icon": {"id": "minecraft:emerald"},
+    "title": {"text": "Você virou amigo de Kleber"},
+    "description": {"text": "Você decidiu confiar nele."},
+    "frame": "goal",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "friend": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
