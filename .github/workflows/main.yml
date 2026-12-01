@@ -18,11 +18,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Instalar Gradle 9.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2'
+
       - name: Compilar mod
         working-directory: ./kleber_friend_0.1.0
-        run: chmod +x gradlew && ./gradlew build --no-daemon
+        run: gradle build --no-daemon
 
-      - name: Salvar arquivo JAR
+      - name: Salvar JAR
         uses: actions/upload-artifact@v4
         with:
           name: Kleber-Friend-JAR
