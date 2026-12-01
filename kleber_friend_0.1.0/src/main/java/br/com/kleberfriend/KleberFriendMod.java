@@ -207,7 +207,8 @@ public class KleberFriendMod implements ModInitializer {
     ) {
 
         ZombieEntity zombie = EntityType.ZOMBIE.create(
-            player.getEntityWorld()
+            player.getEntityWorld(),
+            net.minecraft.entity.SpawnReason.TRIGGERED
         );
 
         if (zombie == null) return;
